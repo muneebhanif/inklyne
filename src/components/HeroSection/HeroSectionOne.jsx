@@ -4,12 +4,10 @@ import "./Hero.css";
 import React from "react";
 import { motion } from "framer-motion";
 
-// Import the image file
 import bgg from "../../img/bgg.png";
 
 export function HeroSectionOne() {
   return (
-    // Make the outer div full-width and remove the max-width and margin classes
     <div
       className="relative flex flex-col items-center justify-center min-h-screen" // Use min-h-screen to ensure it takes up the full viewport height
       style={{
@@ -18,10 +16,10 @@ export function HeroSectionOne() {
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
       }}>
-      {/* Add a semi-transparent overlay */}
+    
       <div className="absolute inset-0 bg-black opacity-50"></div>
 
-      {/* Adjust the content container and text colors */}
+      
       <div className="relative z-10 px-4 py-10 md:py-20 w-full max-w-7xl">
         <h1 className="mx-auto max-w-4xl text-center text-2xl font-bold text-white md:text-4xl lg:text-7xl">
           {"Show up smart on LinkedIn without writing a word."
