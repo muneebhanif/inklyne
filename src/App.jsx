@@ -1,5 +1,7 @@
-import React from 'react';
+import React from 'react';  // Add this line
+
 import './App.css';
+
 import Navbar from './components/Navbar/Navbar';
 import HeroSectionOne from './components/HeroSection/HeroSectionOne';
 import CardHoverEffectDemo from "./components/Cards/CardHoverEffectDemo";
@@ -15,7 +17,6 @@ function App() {
       <CardHoverEffectDemo />
       {/* Add other components or sections as needed */}
       <LayoutGridDemo/>
-      
     
     </>
   );

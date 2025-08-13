@@ -7,7 +7,7 @@ export function FeaturesGrid() {
   return (
     <section className="w-full py-20" style={{ backgroundColor: '#F4F8FC' }}>
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold text-center mb-4 text-gray-900">
+        <h2 className="text-5xl font-bold text-center mb-4 text-gray-900">
           What You Get
         </h2>
         <p className="text-xl text-center mb-12 text-gray-600">
