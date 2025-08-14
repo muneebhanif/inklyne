@@ -8,9 +8,11 @@ import CardHoverEffectDemo from "./components/Cards/CardHoverEffectDemo";
 import LayoutGridDemo from './components/Grid/Grid';
 import ProfessionalsSection from './components/Hover/Hover-demo';
 import InfiniteTestimonials from './components/Testimonials/Moving-card';
+import FreeTrialSection from './components/Free/FreeTrial';
+import Footer from './components/Footer/Footer';
 function App() {
   return (
-    <>
+   <>
      <Navbar />
       <div className="pt-16">
         
@@ -21,6 +23,9 @@ function App() {
       <LayoutGridDemo/>
       <ProfessionalsSection/>
       <InfiniteTestimonials/>
+      <FreeTrialSection/>
+      <Footer/>
+
     </>
   );
 }
