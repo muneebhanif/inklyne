@@ -52,7 +52,7 @@ export function ProfessionalsSection() {
     <section className="w-full py-12 md:py-20 bg-[#F4F8FC]">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Perfect For</h2>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Perfect For</h1>
           <p className="text-xl text-gray-600">
             Professionals who want to build their brand
           </p>
