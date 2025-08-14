@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import HowItWorks from "../../Pages/How-it-works";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,7 +25,7 @@ export default function Navbar() {
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center justify-center h-16 space-x-6">
   <Link to="/" className="flex items-center text-blue-700 font-medium h-full">Home</Link>
-  <Link to="/how-it-works" className="flex items-center text-gray-500 hover:text-blue-700 h-full">How It Works</Link>
+  <Link to="/How-it-works" className="flex items-center text-gray-500 hover:text-blue-700 h-full">How It Works</Link>
   <Link to="/pricing" className="flex items-center text-gray-500 hover:text-blue-700 h-full">Pricing</Link>
   <Link to="/blog" className="flex items-center text-gray-500 hover:text-blue-700 h-full">Blog</Link>
   <Link to="/about" className="flex items-center text-gray-500 hover:text-blue-700 h-full">About</Link>
