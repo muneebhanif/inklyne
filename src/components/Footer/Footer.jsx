@@ -1,59 +1,45 @@
-import React from 'react';
 
+import React from "react";
 const Footer = () => {
-  return (
-    <footer className="w-full bg-[#F4F8FC] py-12">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row justify-between">
-          {/* Left Column - Branding */}
-          <div className="mb-8 md:mb-0">
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Inklyne.ai</h2>
-            <p className="text-gray-600">Your Personal Thought Leadership Assistant</p>
-          </div>
-
-          {/* Right Column - Links */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 ">
-            {/* Product Column */}
-            <div>
-              <h3 className="font-semibold text-gray-900 mb-4">Product</h3>
-              <ul className="space-y-2">
-                <li><a href="#" className="text-gray-600 hover:text-blue-600 transition">How It Works</a></li>
-                <li><a href="#" className="text-gray-600 hover:text-blue-600 transition">Pricing</a></li>
-                <li><a href="#" className="text-gray-600 hover:text-blue-600 transition">Features</a></li>
-              </ul>
+    return (
+        <footer className="bg-white border-t border-gray-200">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+                    <div className="md:col-span-2">
+                        <h3 className="font-bold text-lg text-gray-800">inklyne.ai</h3>
+                        <p className="mt-2 text-sm text-gray-600">Automated Thought Leadership</p>
+                        {/* Social Icons can be added here */}
+                    </div>
+                    <div>
+                        <h4 className="font-semibold text-gray-800">Product</h4>
+                        <ul className="mt-4 space-y-2 text-sm">
+                            <li><a href="#" className="text-gray-600 hover:text-gray-900">How it Works</a></li>
+                            <li><a href="#" className="text-gray-600 hover:text-gray-900">Pricing</a></li>
+                            <li><a href="#" className="text-gray-600 hover:text-gray-900">Features</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 className="font-semibold text-gray-800">Company</h4>
+                        <ul className="mt-4 space-y-2 text-sm">
+                            <li><a href="#" className="text-gray-600 hover:text-gray-900">About</a></li>
+                            <li><a href="#" className="text-gray-600 hover:text-gray-900">Blog</a></li>
+                            <li><a href="#" className="text-gray-600 hover:text-gray-900">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 className="font-semibold text-gray-800">Legal</h4>
+                        <ul className="mt-4 space-y-2 text-sm">
+                            <li><a href="#" className="text-gray-600 hover:text-gray-900">Privacy Policy</a></li>
+                            <li><a href="#" className="text-gray-600 hover:text-gray-900">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div className="mt-12 border-t border-gray-200 pt-8 text-center text-sm text-gray-500">
+                    <p>&copy; 2025 Inklyne AI. All rights reserved.</p>
+                </div>
             </div>
-
-            {/* Company Column */}
-            <div>
-              <h3 className="font-semibold text-gray-900 mb-4">Company</h3>
-              <ul className="space-y-2">
-                <li><a href="#" className="text-gray-600 hover:text-blue-600 transition">About</a></li>
-                <li><a href="#" className="text-gray-600 hover:text-blue-600 transition">Blog</a></li>
-                <li><a href="#" className="text-gray-600 hover:text-blue-600 transition">Contact</a></li>
-              </ul>
-            </div>
-
-            {/* Legal Column */}
-            <div>
-              <h3 className="font-semibold text-gray-900 mb-4">Legal</h3>
-              <ul className="space-y-2">
-                <li><a href="#" className="text-gray-600 hover:text-blue-600 transition">Privacy Policy</a></li>
-                <li><a href="#" className="text-gray-600 hover:text-blue-600 transition">Terms of Service</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Copyright */}
-        <div className="border-t border-gray-200 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-500 text-sm mb-4 md:mb-0">
-            © 2025 Inklyne.ai. All rights reserved.
-          </p>
-          
-        </div>
-      </div>
-    </footer>
-  );
+        </footer>
+    );
 };
 
 export default Footer;
