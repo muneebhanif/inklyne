@@ -2,7 +2,7 @@ import React from 'react';
 import { CheckCircle, Users, TrendingUp, FileText, Zap, BarChart3, Users2 } from "lucide-react";
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
-import Works from '../img/works.jpg'
+import Works from '../img/working.jpg'
 <Navbar/>
 
 const HowItWorks = () => {
@@ -61,6 +61,7 @@ const HowItWorks = () => {
   };
 
   return (
+    <>
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section with Background Image */}
       <section 
@@ -384,6 +385,7 @@ const HowItWorks = () => {
       </section>
 
       {/* Behind the Scenes */}
+      
       <section className="py-20 px-4 bg-blue-50">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-4xl font-bold mb-4">Behind the Scenes</h2>
@@ -447,10 +449,11 @@ const HowItWorks = () => {
         </div>
       </section>
     </div>
+     <Footer />
+     </>
   );
   
 };
-<Footer />
 
 
 export default HowItWorks;
