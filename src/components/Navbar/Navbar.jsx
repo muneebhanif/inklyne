@@ -8,7 +8,7 @@ const Navbar = () => {
     { name: "Home", path: "/" },
     { name: "How it Works", path: "/how-it-works" },
     { name: "Pricing", path: "/pricing" },
-    { name: "Blog", path: "/blog" },
+    { name: "Blogs", path: "/blogs" },
     { name: "About", path: "/about" },
     { name: "Contact", path: "/contact" }
   ];

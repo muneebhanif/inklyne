@@ -10,6 +10,9 @@ import FreeTrialSection from './components/Free/FreeTrial';
 import Footer from './components/Footer/Footer';
 import HowItWorks from './Pages/How-it-works';
 import PricingPage from './Pages/Pricing';
+import Blogs from './Pages/Blogs';
+import AboutPage from './Pages/About';
+import ContactPage from './Pages/Contact';
 
 function App() {
   return (
@@ -26,15 +29,20 @@ function App() {
                 <ProfessionalsSection />
                 <InfiniteTestimonials />
                 <FreeTrialSection />
-                <Footer />
+               
               </>
             } />
             <Route path="/how-it-works" element={<HowItWorks />} />
             <Route path="/pricing" element={<PricingPage />} />
+            <Route path="/blogs" element={<Blogs />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+
           </Routes>
         </div>
+         <Footer />
       </div>
-    
+   
   );
 }
 
