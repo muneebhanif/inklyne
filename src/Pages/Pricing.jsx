@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import Navbar from '../components/Navbar/Navbar';
-import Footer from '../components/Footer/Footer';
 import worksImage from '../img/works.jpg';
 
 // Icons
@@ -260,7 +259,7 @@ const PricingPage = () => {
           </div>
         </section>
       </div>
-      <Footer />
+      
     </>
   );
 };
