@@ -30,7 +30,7 @@ const ChevronDownIcon = ({ className }) => (
 );
 
 // Pricing Card (matches screenshot style)
-const PricingCard = ({ plan, price, description, features, mostPopular }) => {
+const PricingCard = ({ plan, price, description, features, mostPopular,link }) => {
   return (
     <div
       className={`relative border rounded-lg p-8 flex flex-col transition-all duration-300 bg-white ${
@@ -52,15 +52,19 @@ const PricingCard = ({ plan, price, description, features, mostPopular }) => {
 
       <p className="mt-2 text-sm text-gray-600">{description}</p>
 
-      <button
-        className={`mt-6 w-full py-2.5 rounded-md text-sm font-semibold transition-colors ${
-          mostPopular
-            ? 'bg-blue-500 text-white hover:bg-blue-600'
-            : 'bg-white text-blue-600 border border-blue-600 hover:bg-blue-50'
-        }`}
-      >
-        Start Free Trial
-      </button>
+      <a
+  href={link}
+  target="_blank"
+  rel="noopener noreferrer"
+  className={`mt-6 block w-full py-2.5 rounded-md text-sm font-semibold text-center transition-colors ${
+    mostPopular
+      ? 'bg-blue-500 text-white hover:bg-blue-600'
+      : 'bg-white text-blue-600 border border-blue-600 hover:bg-blue-50'
+  }`}
+>
+  Start Free Trial
+</a>
+
 
       <ul className="mt-8 space-y-4 text-sm flex-grow">
         {features.map((feature, index) => (
@@ -112,6 +116,8 @@ const PricingPage = () => {
       plan: 'Starter',
       price: 29,
       description: 'Perfect for individuals getting started',
+      link: 'https://buy.stripe.com/test_cNi28k7OPdsW7kSgYS3Je01', // Stripe link for Starter
+
       features: [
         { name: '3 posts per week', included: true },
         { name: 'Trend-based content', included: true },
@@ -129,6 +135,7 @@ const PricingPage = () => {
       plan: 'Pro',
       price: 79,
       description: 'For professionals building their brand',
+      link: 'https://buy.stripe.com/test_6oU5kw8ST74ygVs4c63Je02', // Stripe link for Pro
       features: [
         { name: '5 posts per week', included: true },
         { name: 'Advanced tone-tuning', included: true },
@@ -147,6 +154,7 @@ const PricingPage = () => {
       plan: 'Executive',
       price: 149,
       description: 'For thought leaders and executives',
+      link: 'https://buy.stripe.com/test_14A3cob119cGgVs23Y3Je03', // Stripe link for Executive
       features: [
         { name: 'Daily posts (7 per week)', included: true },
         { name: 'Auto-posting', included: true },
