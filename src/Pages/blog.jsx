@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowRight, User, Calendar } from 'lucide-react';
 
-const API_BASE_URL = 'http://localhost/blog-api'; 
+const API_BASE_URL = 'https://blog-api.ct.ws/blog-api'; 
 
 const Blog = () => {
   const { id } = useParams();
@@ -13,7 +13,7 @@ const Blog = () => {
   useEffect(() => {
     const fetchBlog = async () => {
       try {
-        const response = await fetch(`${API_BASE_URL}/getBlogs.php?id=${id}`);
+        const response = await fetch(`${API_BASE_URL}/getBlog.php?id=${id}`);
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
