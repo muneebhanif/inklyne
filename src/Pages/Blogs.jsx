@@ -154,7 +154,7 @@ export default function ThoughtLeadershipPage() {
     try {
       setError(null);
       
-      const response = await fetch('http://blog-api.ct.ws/blog-api/getBlogs.php', {
+      const response = await fetch('https://blog-api.ct.ws/blog-api/getBlogs.php', {
         method: 'GET',
         headers: {
           'Accept': 'application/json',
