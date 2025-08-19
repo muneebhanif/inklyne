@@ -1,4 +1,4 @@
-"use client";
+
 
 import "./Hero.css";
 import React from "react";
