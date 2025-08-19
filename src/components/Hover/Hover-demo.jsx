@@ -1,55 +1,55 @@
 import React from "react";
 import { 
-  Briefcase, 
-  Megaphone, 
-  Rocket, 
   UserSearch, 
-  BarChart2, 
+  Rocket, 
+  UserCheck, 
+  Crown, 
+  Megaphone, 
   Lightbulb 
 } from "lucide-react";
 
 export function ProfessionalsSection() {
   const professionalCategories = [
     {
-      title: "Product Managers",
-      description: "Establish your expertise in product development and leadership",
+      title: "Job Seekers",
+      description: "Get noticed by recruiters with smart, relevant posts that highlight your expertise.",
       link: "#",
-      icon: <Briefcase className="w-6 h-6 text-blue-600" />
-    },
-    {
-      title: "Marketing Leaders",
-      description: "Showcase your strategic vision and campaign successes",
-      link: "#",
-      icon: <Megaphone className="w-6 h-6 text-blue-600" />
+      icon: <UserSearch className="w-6 h-6 text-[#2C3E50]" />
     },
     {
       title: "Startup Founders",
-      description: "Build credibility and attract investors to your venture",
+      description: "Build trust, authority, and attract the right talent, clients, or investors.",
       link: "#",
-      icon: <Rocket className="w-6 h-6 text-blue-600" />
+      icon: <Rocket className="w-6 h-6 text-[#2C3E50]" />
     },
     {
-      title: "Job Seekers",
-      description: "Stand out in competitive job markets with thought leadership",
+      title: "Passive Professionals",
+      description: "Boost your visibility and credibility — even if you're not actively job hunting.",
       link: "#",
-      icon: <UserSearch className="w-6 h-6 text-blue-600" />
+      icon: <UserCheck className="w-6 h-6 text-[#2C3E50]" />
     },
     {
-      title: "Consultants",
-      description: "Demonstrate your industry knowledge and attract clients",
+      title: "Executives",
+      description: "Articulate your vision and leadership in a way that attracts respect and influence.",
       link: "#",
-      icon: <BarChart2 className="w-6 h-6 text-blue-600" />
+      icon: <Crown className="w-6 h-6 text-[#2C3E50]" />
+    },
+    {
+      title: "Marketers",
+      description: "Turn your insights into engaging content that reflects your strategy and creativity.",
+      link: "#",
+      icon: <Megaphone className="w-6 h-6 text-[#2C3E50]" />
     },
     {
       title: "Thought Leaders",
-      description: "Shape industry conversations and expand your influence",
+      description: "Lead conversations in your field and become a go-to voice in your industry.",
       link: "#",
-      icon: <Lightbulb className="w-6 h-6 text-blue-600" />
+      icon: <Lightbulb className="w-6 h-6 text-[#2C3E50]" />
     },
   ];
 
   return (
-    <section className="w-full py-12 md:py-20 bg-[#F4F8FC]">
+    <section className="w-full py-12 md:py-20 bg-[#DAE1E3]">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Perfect For</h1>

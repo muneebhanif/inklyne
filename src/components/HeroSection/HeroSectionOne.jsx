@@ -15,8 +15,8 @@ export function HeroSectionOne() {
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
       }}>
-      {/* Blue overlay with opacity - using bg-blue-900 with 70% opacity */}
-      <div className="absolute inset-0 bg-blue-900/30"></div>
+      {/* Dark blue-gray overlay with opacity */}
+      <div className="absolute inset-0 bg-[#2C3E50]/30"></div>
 
       <div className="relative z-10 px-4 py-10 md:py-20 w-full max-w-7xl">
         <h1 className="mx-auto max-w-4xl text-center text-2xl font-bold text-white md:text-4xl lg:text-7xl">
@@ -42,18 +42,18 @@ export function HeroSectionOne() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3, delay: 0.8 }}
           className="mx-auto max-w-xl py-4 text-center text-lg font-normal text-gray-200">
-          With AI, you can launch your website in hours, not days. Try our best in class, state of the art, cutting edge AI tools to get your website up.
+          Inklyne.ai helps you create professional LinkedIn content with AI-powered insights, saving you time while building your thought leadership.
         </motion.p>
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3, delay: 1 }}
           className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <button className="w-60 transform rounded-lg bg-[#0077B5] px-6 py-2 font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#005885]">
-            Explore Now
+          <button className="w-60 transform rounded-lg bg-[#2C3E50] px-6 py-3 font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#34495E] hover:shadow-lg">
+            Get Started Free
           </button>
-          <button className="w-60 transform rounded-lg border border-[#0077B5] bg-white px-6 py-2 font-medium text-[#0077B5] transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100">
-            Contact Support
+          <button className="w-60 transform rounded-lg border border-[#2C3E50] bg-transparent px-6 py-3 font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#2C3E50]/20 hover:border-[#34495E]">
+            See How It Works
           </button>
         </motion.div>
       </div>

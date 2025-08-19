@@ -4,7 +4,7 @@ import { Lightbulb, Brain, CheckCircle, Send } from "lucide-react";
 
 export default function CardHoverEffectDemo() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 bg-white">
+    <div className=" px-0 sm:px-6 lg:px-8 py-16 md:py-20 bg-[#DAE1E3]">
       <div className="text-center mb-14">
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-gray-900">
           How Inklyne Works

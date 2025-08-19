@@ -29,7 +29,7 @@ export const InfiniteTestimonials = () => {
   }, []);
 
   return (
-    <section className="w-full py-16 bg-[#F4F8FC]">
+    <section className="w-full py-16  bg-[#EDF0F1]">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">

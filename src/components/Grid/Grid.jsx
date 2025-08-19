@@ -5,7 +5,7 @@ import { CalendarCheck, Mic2, TrendingUp, Clock } from "lucide-react";
 
 export function FeaturesGrid() {
   return (
-    <section className="w-full py-20" style={{ backgroundColor: '#F4F8FC' }}>
+    <section className="w-full py-20" style={{ backgroundColor: '#EDF0F1' }}>
       <div className="container mx-auto px-4">
         <h2 className="text-5xl font-bold text-center mb-4 text-gray-900">
           What You Get
