@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 
 /** API base URL for easy updates */
-const API_BASE = "https://blog-api.ct.ws/blog-api";
+const API_BASE = "http://localhost/blog-api";
 
 export default function AdminDashboard() {
     const navigate = useNavigate();

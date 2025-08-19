@@ -81,7 +81,7 @@ const PostCard = ({ post }) => {
   const getImageUrl = () => {
     // Check if the post has a valid image filename
     if (post.image && typeof post.image === 'string') {
-      return `https://blog-api.ct.ws/blog-api/uploads/${post.image}`;
+      return `http://localhost/blog-api/uploads/${post.image}`;
     }
     return '/placeholder-image.jpg';
   };
@@ -154,7 +154,7 @@ export default function ThoughtLeadershipPage() {
     try {
       setError(null);
       
-      const response = await fetch('http://blog-api.ct.ws/blog-api/getBlogs.php', {
+      const response = await fetch('http://localhost/blog-api/getBlogs.php', {
         method: 'GET',
         headers: {
           'Accept': 'application/json',
@@ -268,7 +268,7 @@ export default function ThoughtLeadershipPage() {
   // --- The corrected `getFeaturedImageUrl` function ---
   const getFeaturedImageUrl = (post) => {
     if (post.image && typeof post.image === 'string') {
-      return `https://blog-api.ct.ws/blog-api/uploads/${post.image}`;
+      return `http://localhost/blog-api/uploads/${post.image}`;
     }
     return '/placeholder-image.jpg';
   };
