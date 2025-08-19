@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import { User, LogOut, Settings, ChevronDown } from "lucide-react";
-import logo from "../../../public/Logo.png";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -48,7 +47,7 @@ const Navbar = () => {
             >
               <div className="flex items-center">
                 <img 
-                  src={logo}
+                  src="../../public/Logo.png"
                   alt="Inklyne Logo" 
                   className="h-30 w-30" 
                 />
