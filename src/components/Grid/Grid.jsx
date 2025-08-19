@@ -1,4 +1,4 @@
-"use client";
+
 import React from "react";
 import { motion } from "framer-motion";
 import { CalendarCheck, Mic2, TrendingUp, Clock } from "lucide-react";
