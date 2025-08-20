@@ -7,7 +7,7 @@ import bgg from "../../img/bgg.png";
 export function HeroSectionOne() {
   return (
     <div
-      className="relative flex flex-col items-center justify-center min-h-screen"
+      className="relative flex flex-col items-center justify-center min-h-[50vh]"
       style={{
         backgroundImage: `url(${bgg.src || bgg})`,
         backgroundSize: "cover",
