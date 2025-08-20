@@ -4,10 +4,10 @@ import bgo from '../img/works.jpg';
 
 const AboutPage = () => {
   return (
-    <div className="bg-gray-100 font-sans">
-      {/* Header Section with 40vh Background Image */}
+    <div className="bg-gray-100 font-sans min-h-screen">
+      {/* Hero Section with Parallax-like effect */}
       <div
-        className="relative bg-cover bg-center h-[40vh] flex items-center justify-center"
+        className="relative bg-cover bg-center h-[40vh] sm:h-[50vh] flex items-center justify-center overflow-hidden"
         style={{
           backgroundImage: `url(${bgo})`,
           backgroundSize: 'cover',
@@ -15,24 +15,24 @@ const AboutPage = () => {
           backgroundRepeat: 'no-repeat',
         }}
       >
-        {/* Blue-900/30 overlay */}
-        <div className="absolute inset-0 bg-blue-900/30"></div>
+        {/* Glassmorphism overlay */}
+        <div className="absolute inset-0 bg-blue-900/30 backdrop-blur-sm"></div>
         
-        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-4 drop-shadow-lg">
+        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 text-center transition-all duration-500 ease-in-out">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-4 drop-shadow-lg animate-fade-in">
             About Inklyne.ai
           </h1>
-          <p className="max-w-2xl mx-auto text-xl md:text-2xl text-white font-medium drop-shadow-md">
+          <p className="max-w-2xl mx-auto text-lg sm:text-xl lg:text-2xl text-white font-medium drop-shadow-md animate-fade-in delay-200">
             We Help Professionals Speak Without Writing a Word
           </p>
         </div>
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Intro Section */}
-        <section className="mb-16 text-center bg-[#DAE1E3] rounded-2xl py-12 px-6 shadow-lg">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 flex items-center justify-center gap-3">
-            <Brain className="w-8 h-8 text-blue-700" />
+        {/* Intro Section with Glassmorphism */}
+        <section className="mb-16 text-center bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl py-12 px-6 sm:px-8 shadow-xl transition-all duration-300 hover:shadow-2xl">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6 flex items-center justify-center gap-3">
+            <Brain className="w-8 h-8 text-blue-700 transition-transform duration-300 hover:rotate-12" />
             Our Purpose
           </h2>
           <p className="max-w-3xl mx-auto text-lg text-gray-700 mb-4 leading-relaxed">
@@ -46,34 +46,34 @@ const AboutPage = () => {
           </p>
         </section>
 
-        {/* How We Work Section */}
-        <section className="py-12 bg-white/50 rounded-2xl shadow-lg mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-8 flex items-center justify-center gap-3">
-            <Target className="w-8 h-8 text-blue-700" />
+        {/* How We Work Section with Glassmorphism Cards */}
+        <section className="py-12 bg-white/10 backdrop-blur-md border border-white/30 rounded-2xl shadow-xl mb-16 transition-all duration-300 hover:shadow-2xl">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-8 flex items-center justify-center gap-3">
+            <Target className="w-8 h-8 text-blue-700 transition-transform duration-300 hover:rotate-12" />
             How We Work
           </h2>
           <p className="max-w-3xl mx-auto text-lg text-gray-700 text-center mb-8 leading-relaxed">
             You're already experienced—we make you look like the expert you are. Inklyne positions you at the center of industry conversations.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 px-4 sm:px-6 lg:px-8">
-            <div className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300">
+            <div className="bg-white/30 backdrop-blur-md border border-white/30 rounded-xl p-6 shadow-md transition-all duration-300 hover:scale-105 hover:shadow-xl">
               <h3 className="text-xl font-semibold text-gray-900 mb-4">We Combine Your:</h3>
               <ul className="space-y-4">
-                <li className="flex items-start gap-3">
+                <li className="flex items-start gap-3 transition-transform duration-300 hover:translate-x-2">
                   <Star className="w-6 h-6 text-blue-600 flex-shrink-0" />
                   <div>
                     <span className="font-semibold text-gray-800">Background</span>
                     <p className="text-gray-600 text-sm">Your role, experience, and accomplishments.</p>
                   </div>
                 </li>
-                <li className="flex items-start gap-3">
+                <li className="flex items-start gap-3 transition-transform duration-300 hover:translate-x-2">
                   <Star className="w-6 h-6 text-blue-600 flex-shrink-0" />
                   <div>
                     <span className="font-semibold text-gray-800">Voice</span>
                     <p className="text-gray-600 text-sm">Your tone, style, and strengths.</p>
                   </div>
                 </li>
-                <li className="flex items-start gap-3">
+                <li className="flex items-start gap-3 transition-transform duration-300 hover:translate-x-2">
                   <Star className="w-6 h-6 text-blue-600 flex-shrink-0" />
                   <div>
                     <span className="font-semibold text-gray-800">Interests</span>
@@ -82,24 +82,24 @@ const AboutPage = () => {
                 </li>
               </ul>
             </div>
-            <div className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300">
+            <div className="bg-white/30 backdrop-blur-md border border-white/30 rounded-xl p-6 shadow-md transition-all duration-300 hover:scale-105 hover:shadow-xl">
               <h3 className="text-xl font-semibold text-gray-900 mb-4">With:</h3>
               <ul className="space-y-4">
-                <li className="flex items-start gap-3">
+                <li className="flex items-start gap-3 transition-transform duration-300 hover:translate-x-2">
                   <TrendingUp className="w-6 h-6 text-blue-600 flex-shrink-0" />
                   <div>
                     <span className="font-semibold text-gray-800">Live Trend Analysis</span>
                     <p className="text-gray-600 text-sm">From platforms like Google News, Hacker News, Reddit, and Substack.</p>
                   </div>
                 </li>
-                <li className="flex items-start gap-3">
+                <li className="flex items-start gap-3 transition-transform duration-300 hover:translate-x-2">
                   <TrendingUp className="w-6 h-6 text-blue-600 flex-shrink-0" />
                   <div>
                     <span className="font-semibold text-gray-800">Relevant Topics</span>
                     <p className="text-gray-600 text-sm">What recruiters, executives, and peers actually care about.</p>
                   </div>
                 </li>
-                <li className="flex items-start gap-3">
+                <li className="flex items-start gap-3 transition-transform duration-300 hover:translate-x-2">
                   <TrendingUp className="w-6 h-6 text-blue-600 flex-shrink-0" />
                   <div>
                     <span className="font-semibold text-gray-800">Timely Insights</span>
@@ -111,25 +111,25 @@ const AboutPage = () => {
           </div>
           <h3 className="text-xl font-semibold text-gray-900 text-center mt-8 mb-4">The Result?</h3>
           <ul className="max-w-3xl mx-auto space-y-4">
-            <li className="flex items-start gap-3">
+            <li className="flex items-start gap-3 transition-transform duration-300 hover:translate-x-2">
               <Award className="w-6 h-6 text-green-600 flex-shrink-0" />
               <p className="text-gray-600">LinkedIn posts that sound like you—but ahead of your peers.</p>
             </li>
-            <li className="flex items-start gap-3">
+            <li className="flex items-start gap-3 transition-transform duration-300 hover:translate-x-2">
               <Award className="w-6 h-6 text-green-600 flex-shrink-0" />
               <p className="text-gray-600">Content that gets seen by the right people—recruiters, decision-makers, your future team.</p>
             </li>
-            <li className="flex items-start gap-3">
+            <li className="flex items-start gap-3 transition-transform duration-300 hover:translate-x-2">
               <Award className="w-6 h-6 text-green-600 flex-shrink-0" />
               <p className="text-gray-600">Posts that make people say: “How are they always on top of things?”</p>
             </li>
           </ul>
         </section>
 
-        {/* Our Mission Section */}
-        <section className="mb-16 text-center bg-[#DAE1E3] rounded-2xl py-12 px-6 shadow-lg">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 flex items-center justify-center gap-3">
-            <Target className="w-8 h-8 text-blue-700" />
+        {/* Our Mission Section with Glassmorphism */}
+        <section className="mb-16 text-center bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl py-12 px-6 sm:px-8 shadow-xl transition-all duration-300 hover:shadow-2xl">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6 flex items-center justify-center gap-3">
+            <Target className="w-8 h-8 text-blue-700 transition-transform duration-300 hover:rotate-12" />
             Our Mission
           </h2>
           <p className="max-w-3xl mx-auto text-lg text-gray-700 mb-4 leading-relaxed">
@@ -143,24 +143,24 @@ const AboutPage = () => {
           </p>
         </section>
 
-        {/* The Problem We Solve Section */}
-        <section className="py-12 bg-white/50 rounded-2xl shadow-lg mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-8 flex items-center justify-center gap-3">
-            <TrendingUp className="w-8 h-8 text-blue-700" />
+        {/* The Problem We Solve Section with Glassmorphism Cards */}
+        <section className="py-12 bg-white/10 backdrop-blur-md border border-white/30 rounded-2xl shadow-xl mb-16 transition-all duration-300 hover:shadow-2xl">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-8 flex items-center justify-center gap-3">
+            <TrendingUp className="w-8 h-8 text-blue-700 transition-transform duration-300 hover:rotate-12" />
             The Problem We Solve
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 px-4 sm:px-6 lg:px-8">
-            <div className="bg-white rounded-xl shadow-sm p-6 text-center hover:shadow-md transition-shadow duration-300">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 px-4 sm:px-6 lg:px-8">
+            <div className="bg-white/30 backdrop-blur-md border border-white/30 rounded-xl shadow-md p-6 text-center transition-all duration-300 hover:scale-105 hover:shadow-xl">
               <div className="text-blue-700 text-4xl font-bold mb-2">85%</div>
               <h3 className="text-lg font-semibold text-gray-800 mb-2">Professionals Struggle Post Creation</h3>
               <p className="text-gray-600 text-sm">Finding the right words and strategies can be challenging.</p>
             </div>
-            <div className="bg-white rounded-xl shadow-sm p-6 text-center hover:shadow-md transition-shadow duration-300">
+            <div className="bg-white/30 backdrop-blur-md border border-white/30 rounded-xl shadow-md p-6 text-center transition-all duration-300 hover:scale-105 hover:shadow-xl">
               <div className="text-green-700 text-4xl font-bold mb-2">3hrs</div>
               <h3 className="text-lg font-semibold text-gray-800 mb-2">Weekly Time Investment on Content</h3>
               <p className="text-gray-600 text-sm">Professionals spend significant time crafting LinkedIn content.</p>
             </div>
-            <div className="bg-white rounded-xl shadow-sm p-6 text-center hover:shadow-md transition-shadow duration-300">
+            <div className="bg-white/30 backdrop-blur-md border border-white/30 rounded-xl shadow-md p-6 text-center transition-all duration-300 hover:scale-105 hover:shadow-xl">
               <div className="text-orange-700 text-4xl font-bold mb-2">40%</div>
               <h3 className="text-lg font-semibold text-gray-800 mb-2">Underutilized Networking Potential</h3>
               <p className="text-gray-600 text-sm">Many professionals miss opportunities for meaningful engagement.</p>
@@ -168,10 +168,10 @@ const AboutPage = () => {
           </div>
         </section>
 
-        {/* The Founding Story Section */}
-        <section className="mb-16 bg-[#DAE1E3] rounded-2xl py-12 px-6 shadow-lg">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-8 flex items-center justify-center gap-3">
-            <Star className="w-8 h-8 text-blue-700" />
+        {/* The Founding Story Section with Glassmorphism */}
+        <section className="mb-16 bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl py-12 px-6 sm:px-8 shadow-xl transition-all duration-300 hover:shadow-2xl">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-8 flex items-center justify-center gap-3">
+            <Star className="w-8 h-8 text-blue-700 transition-transform duration-300 hover:rotate-12" />
             The Founding Story
           </h2>
           <p className="max-w-3xl mx-auto text-lg text-gray-700 mb-4 leading-relaxed">
@@ -188,18 +188,18 @@ const AboutPage = () => {
           </p>
         </section>
 
-        {/* Meet the Team Section */}
-        <section className="py-12 bg-white/50 rounded-2xl shadow-lg mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-8 flex items-center justify-center gap-3">
-            <Users className="w-8 h-8 text-blue-700" />
+        {/* Meet the Team Section with Interactive Glassmorphism Cards */}
+        <section className="py-12 bg-white/10 backdrop-blur-md border border-white/30 rounded-2xl shadow-xl mb-16 transition-all duration-300 hover:shadow-2xl">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-8 flex items-center justify-center gap-3">
+            <Users className="w-8 h-8 text-blue-700 transition-transform duration-300 hover:rotate-12" />
             Meet the Team
           </h2>
           <p className="max-w-3xl mx-auto text-lg text-gray-700 text-center mb-8 leading-relaxed">
             Driven by professionals and passionate about the power of building meaningful online presence.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 px-4 sm:px-6 lg:px-8">
-            <div className="bg-white rounded-xl shadow-sm p-6 text-center hover:shadow-md transition-shadow duration-300">
-              <div className="w-24 h-24 mx-auto rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-2xl font-semibold mb-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 px-4 sm:px-6 lg:px-8">
+            <div className="bg-white/30 backdrop-blur-md border border-white/30 rounded-xl shadow-md p-6 text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:rotate-2">
+              <div className="w-24 h-24 mx-auto rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-2xl font-semibold mb-4 transition-transform duration-300 hover:scale-110">
                 SC
               </div>
               <h3 className="text-lg font-semibold text-gray-800 mb-2">Sarah Chen</h3>
@@ -208,8 +208,8 @@ const AboutPage = () => {
                 A visionary leader passionate about empowering professionals through strategic communication.
               </p>
             </div>
-            <div className="bg-white rounded-xl shadow-sm p-6 text-center hover:shadow-md transition-shadow duration-300">
-              <div className="w-24 h-24 mx-auto rounded-full bg-green-100 flex items-center justify-center text-green-700 text-2xl font-semibold mb-4">
+            <div className="bg-white/30 backdrop-blur-md border border-white/30 rounded-xl shadow-md p-6 text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:rotate-2">
+              <div className="w-24 h-24 mx-auto rounded-full bg-green-100 flex items-center justify-center text-green-700 text-2xl font-semibold mb-4 transition-transform duration-300 hover:scale-110">
                 MR
               </div>
               <h3 className="text-lg font-semibold text-gray-800 mb-2">Michael Rodriguez</h3>
@@ -221,22 +221,22 @@ const AboutPage = () => {
           </div>
         </section>
 
-        {/* Our Values Section */}
-        <section className="mb-16 bg-[#DAE1E3] rounded-2xl py-12 px-6 shadow-lg">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-8 flex items-center justify-center gap-3">
-            <Award className="w-8 h-8 text-blue-700" />
+        {/* Our Values Section with Glassmorphism Cards */}
+        <section className="mb-16 bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl py-12 px-6 sm:px-8 shadow-xl transition-all duration-300 hover:shadow-2xl">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-8 flex items-center justify-center gap-3">
+            <Award className="w-8 h-8 text-blue-700 transition-transform duration-300 hover:rotate-12" />
             Our Values
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 px-4 sm:px-6 lg:px-8">
+            <div className="text-center transition-transform duration-300 hover:translate-y-[-5px]">
               <h3 className="text-lg font-semibold text-gray-800 mb-2">Authenticity First</h3>
               <p className="text-gray-600 text-sm">We believe in genuine connection and true self-expression.</p>
             </div>
-            <div className="text-center">
+            <div className="text-center transition-transform duration-300 hover:translate-y-[-5px]">
               <h3 className="text-lg font-semibold text-gray-800 mb-2">User's Success</h3>
               <p className="text-gray-600 text-sm">Your goals are our priority; we are dedicated to helping you achieve them.</p>
             </div>
-            <div className="text-center">
+            <div className="text-center transition-transform duration-300 hover:translate-y-[-5px]">
               <h3 className="text-lg font-semibold text-gray-800 mb-2">Quality Over Quantity</h3>
               <p className="text-gray-600 text-sm">We focus on delivering valuable insights and effective strategies.</p>
             </div>
@@ -244,20 +244,19 @@ const AboutPage = () => {
         </section>
       </div>
 
-      {/* Call to Action Section */}
-      <div className="bg-blue-800 py-16 text-center">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4">
-            Ready To Join Our Mission?
-          </h2>
-          <p className="max-w-2xl mx-auto text-lg text-blue-100 mb-8 leading-relaxed">
-            Join thousands of professionals who are transforming their LinkedIn presence with Inklyne.ai. Start your free trial today!
-          </p>
-          <button className="bg-white text-blue-800 font-semibold py-3 px-8 rounded-full hover:bg-blue-100 hover:text-blue-900 transition-all duration-300">
-            Start Your Free Trial
-          </button>
-        </div>
-      </div>
+      {/* Custom CSS for animations */}
+      <style>{`
+        @keyframes fade-in {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+          animation: fade-in 1s ease-out forwards;
+        }
+        .delay-200 {
+          animation-delay: 0.2s;
+        }
+      `}</style>
     </div>
   );
 };

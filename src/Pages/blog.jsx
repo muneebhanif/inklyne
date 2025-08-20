@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowRight, User, Calendar } from 'lucide-react';
 
-const API_BASE_URL = 'http://localhost/blog-api'; 
+const API_BASE_URL = 'http://http://inklyne.atwebpages.com/blog-api'; 
 
 const Blog = () => {
   const { id } = useParams();
