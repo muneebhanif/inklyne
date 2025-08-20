@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 
 /** API base URL for easy updates */
-const API_BASE = "http://inklyne.atwebpages.com";
+const API_BASE = "https://inklyne.atwebpages.com";
 
 export default function AdminDashboard() {
     const navigate = useNavigate();

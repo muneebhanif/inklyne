@@ -24,7 +24,7 @@ const ThoughtLeadershipPage = () => {
 
     try {
       setError(null);
-      const response = await fetch('http://inklyne.atwebpages.com/getBlogs.php', {
+      const response = await fetch('https://inklyne.atwebpages.com/getBlogs.php', {
         method: 'GET',
         signal: controller.signal,
       });
