@@ -1,12 +1,10 @@
 import React, { useState, useRef, useEffect } from "react";
 import { NavLink } from "react-router-dom";
-import { useAuth } from "../../contexts/AuthContext";
-import { User, LogOut, Settings, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
-  const { user, logout } = useAuth();
   const userMenuRef = useRef(null);
 
   const navLinks = [
@@ -47,7 +45,7 @@ const Navbar = () => {
             >
               <div className="flex items-center">
                 <img 
-                  src="../../public/Logo.png"
+                  src="./Logo.png"
                   alt="Inklyne Logo" 
                   className="h-30 w-30" 
                 />
@@ -75,54 +73,12 @@ const Navbar = () => {
 
           {/* Auth buttons (desktop) */}
           <div className="hidden md:flex items-center space-x-4">
-            {user ? (
-              <div className="relative" ref={userMenuRef}>
-                <button
-                  onClick={() => setUserMenuOpen(!userMenuOpen)}
-                  className="flex items-center space-x-2 text-gray-700 hover:text-[#2C3E50] transition-colors p-2 rounded-lg hover:bg-[#BDC3C7]/50"
-                >
-                  <div className="w-8 h-8 bg-[#2C3E50] rounded-full flex items-center justify-center">
-                    <span className="text-white text-sm font-semibold">
-                      {user.name?.charAt(0)?.toUpperCase() || 'U'}
-                    </span>
-                  </div>
-                  <span className="text-sm font-medium">{user.name}</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${userMenuOpen ? 'rotate-180' : ''}`} />
-                </button>
-                
-                {userMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-[#BDC3C7] z-50">
-                    <div className="p-4 border-b border-[#BDC3C7]">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 bg-[#2C3E50] rounded-full flex items-center justify-center">
-                          <span className="text-white text-sm font-semibold">
-                            {user.name?.charAt(0)?.toUpperCase() || 'U'}
-                          </span>
-                        </div>
-                        
-                      </div>
-                    </div>
-                    <div className="py-2">
-                    
-                      
-                      <div className="border-t border-[#BDC3C7] mt-2 pt-2">
-                        
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <>
-                
-                <NavLink
-                  to="/register"
-                  className="bg-[#2C3E50] text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-[#34495E] transition-colors"
-                >
-                  Get Started
-                </NavLink>
-              </>
-            )}
+            <NavLink
+              to="/register"
+              className="bg-[#2C3E50] text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-[#34495E] transition-colors"
+            >
+              Get Started
+            </NavLink>
           </div>
 
           {/* Mobile hamburger */}
@@ -168,32 +124,13 @@ const Navbar = () => {
                 {link.name}
               </NavLink>
             ))}
-            {user ? (
-              <>
-                <div className="flex items-center space-x-3 py-2 border-b border-[#BDC3C7] mb-2">
-                  <div className="w-8 h-8 bg-[#2C3E50] rounded-full flex items-center justify-center">
-                    <span className="text-white text-sm font-semibold">
-                      {user.name?.charAt(0)?.toUpperCase() || 'U'}
-                    </span>
-                  </div>
-                 
-                </div>
-              
-             
-                
-              </>
-            ) : (
-              <>
-              
-                <NavLink
-                  to="/register"
-                  onClick={() => setMenuOpen(false)}
-                  className="block bg-[#2C3E50] text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-[#34495E] transition-colors"
-                >
-                  Get Started
-                </NavLink>
-              </>
-            )}
+            <NavLink
+              to="/register"
+              onClick={() => setMenuOpen(false)}
+              className="block bg-[#2C3E50] text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-[#34495E] transition-colors"
+            >
+              Get Started
+            </NavLink>
           </div>
         </div>
       )}
