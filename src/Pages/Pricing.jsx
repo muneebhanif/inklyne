@@ -202,9 +202,10 @@ const PricingPage = () => {
       <div className="bg-[#DAE1E3] text-gray-800 min-h-screen">
         {/* Hero: bg image + blue 900/30 shade + 60vh */}
         <section
-          className="relative h-[60vh] min-h-[400px] flex items-center justify-center text-center text-white"
+          className="relative h-[40vh] min-h-[50vh] flex items-center justify-center text-center text-white"
           style={{
-            backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.3)), url(${worksImage})`,
+           backgroundImage: `linear-gradient(rgba(128, 128, 128, 0.4), rgba(128, 128, 128, 0.6)), url(${worksImage})`,
+
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}

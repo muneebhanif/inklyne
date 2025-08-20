@@ -61,7 +61,7 @@ const HowItWorks = () => {
       <div className="min-h-screen bg-[#DAE1E3]">
         {/* Hero Section with Background Image */}
         <section 
-          className="relative py-32 px-4 text-center bg-cover bg-center h-[40vh] min-h-[50vh]"
+          className="relative py-25 px-4 text-center bg-cover bg-center h-[40vh] min-h-[50vh]"
           style={{
             backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.3)), url(${Works})`,
             backgroundSize: "cover",
