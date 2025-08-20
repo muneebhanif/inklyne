@@ -20,6 +20,7 @@ import Blog from './Pages/blog';
 import ThoughtLeadershipPage from './Pages/blog/pages/ThoughtLeadershipPage';
 import NotFound from './Pages/NotFound';
 import ValuePropPage from './components/Value/ValuePropPage';
+import EditBlog from './Pages/editBlog';
 
 // Component to conditionally render layout
 const LayoutWrapper = ({ children }) => {
@@ -69,7 +70,8 @@ function App() {
           <Route path="/admin" element={<Login />} />
           <Route path="/admin-dashboard" element={<AdminDashboard />} />
           <Route path="/blog/:id" element={<Blog />} />
-          
+          <Route path="/edit-blog/:id" element={<EditBlog />} />
+
           {/* 404 Catch-all route - MUST be last */}
           <Route path="*" element={<NotFound />} />
         </Routes>

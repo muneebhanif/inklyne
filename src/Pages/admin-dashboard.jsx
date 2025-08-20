@@ -17,12 +17,10 @@ import {
     FileText,
     ImageIcon,
     BarChart3,
-    Users,
     BookOpen,
 } from "lucide-react";
 
-/** API base URL for easy updates */
-const API_BASE = "https://inklyne.atwebpages.com";
+const API_BASE = "http://localhost/blog-api";
 
 export default function AdminDashboard() {
     const navigate = useNavigate();
@@ -31,18 +29,14 @@ export default function AdminDashboard() {
     const [blogs, setBlogs] = useState([]);
     const [loadingBlogs, setLoadingBlogs] = useState(true);
     const [blogsError, setBlogsError] = useState(null);
-    const [stats, setStats] = useState({ total: 0 }); // Simplified stats
-
-    // State for the "Add New Blog" form, matching the new schema
+    const [stats, setStats] = useState({ total: 0 });
     const [newBlog, setNewBlog] = useState({
         title: "",
         category_id: "",
-        content: "", // Changed from 'description'
+        content: "",
     });
-
     const [imageFile, setImageFile] = useState(null);
     const [imagePreview, setImagePreview] = useState(null);
-
     const [addBlogStatus, setAddBlogStatus] = useState("idle");
     const [addBlogMessage, setAddBlogMessage] = useState("");
     const [showAddForm, setShowAddForm] = useState(false);
@@ -67,13 +61,11 @@ export default function AdminDashboard() {
             return;
         }
         fetchBlogs();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     // ---------- Utilities ----------
     const getImageUrl = (imageData) => {
         if (!imageData) return "/placeholder-image.jpg";
-        // Assumes filename is saved in DB, constructs full URL
         return `${API_BASE}/uploads/${imageData}`;
     };
 
@@ -91,7 +83,6 @@ export default function AdminDashboard() {
             day: "numeric",
         });
 
-    /** Safely parse JSON from the server */
     const parseResponse = async (res) => {
         const rawText = await res.text();
         try {
@@ -114,7 +105,7 @@ export default function AdminDashboard() {
             if (result.success) {
                 const data = Array.isArray(result.data) ? result.data : [];
                 setBlogs(data);
-                setStats({ total: data.length }); // Update simplified stats
+                setStats({ total: data.length });
             } else {
                 setBlogsError(result.message || "Failed to fetch blogs.");
             }
@@ -129,7 +120,7 @@ export default function AdminDashboard() {
         const file = e.target.files?.[0];
         if (!file) return;
 
-        if (file.size > 5 * 1024 * 1024) { // 5MB limit
+        if (file.size > 5 * 1024 * 1024) {
             alert("File size must be under 5MB.");
             return;
         }
@@ -153,10 +144,7 @@ export default function AdminDashboard() {
         const formData = new FormData();
         formData.append("title", newBlog.title.trim());
         formData.append("category_id", newBlog.category_id);
-        
-        // --- THIS LINE WAS CORRECTED ---
-        formData.append("description", newBlog.content.trim()); // Changed from 'content' to 'description'
-        
+        formData.append("description", newBlog.content.trim());
         if (imageFile) formData.append("image", imageFile);
 
         try {
@@ -173,15 +161,12 @@ export default function AdminDashboard() {
 
             setAddBlogStatus("success");
             setAddBlogMessage(result.message || "Blog added successfully!");
-
-            // Reset form
             setNewBlog({ title: "", category_id: "", content: "" });
             removeImagePreview();
             setShowAddForm(false);
-            fetchBlogs(); // Refresh the list
+            fetchBlogs();
 
             setTimeout(() => setAddBlogMessage(""), 3000);
-
         } catch (e) {
             setAddBlogStatus("error");
             setAddBlogMessage("Error adding blog: " + e.message);
@@ -194,7 +179,7 @@ export default function AdminDashboard() {
         if (!window.confirm("Are you sure you want to delete this blog post?")) return;
 
         const originalBlogs = blogs;
-        setBlogs(blogs.filter((b) => b.id !== id)); // Optimistic UI update
+        setBlogs(blogs.filter((b) => b.id !== id));
 
         try {
             const formData = new FormData();
@@ -210,14 +195,32 @@ export default function AdminDashboard() {
             }
         } catch (e) {
             alert("Error deleting blog: " + e.message);
-            setBlogs(originalBlogs); // Revert on failure
+            setBlogs(originalBlogs);
         }
+    };
+
+    const handleViewBlog = async (id) => {
+        try {
+            const res = await fetch(`${API_BASE}/getBlog.php?id=${id}`);
+            if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
+            const result = await parseResponse(res);
+            if (result.success) {
+                navigate(`/blog/${id}`, { state: { blog: result.data } });
+            } else {
+                alert(result.message || "Failed to fetch blog details.");
+            }
+        } catch (e) {
+            alert("Error fetching blog: " + e.message);
+        }
+    };
+
+    const handleEditBlog = (blog) => {
+        navigate(`/edit-blog/${blog.id}`, { state: { blog } });
     };
 
     // ---------- Render ----------
     return (
         <div className="min-h-screen bg-gray-50">
-            {/* Sidebar */}
             <div className="fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg">
                 <div className="flex items-center justify-center h-16 px-4 bg-gradient-to-r from-blue-600 to-blue-700">
                     <h1 className="text-xl font-bold text-white">Blog Admin</h1>
@@ -227,14 +230,11 @@ export default function AdminDashboard() {
                         <div className="flex items-center px-4 py-3 text-blue-600 bg-blue-50 rounded-lg cursor-pointer">
                             <BarChart3 size={20} className="mr-3" /> Dashboard
                         </div>
-                        {/* ... other nav items ... */}
                     </div>
                 </nav>
             </div>
 
-            {/* Main Content */}
             <div className="ml-64">
-                {/* Header */}
                 <header className="bg-white shadow-sm border-b">
                     <div className="px-6 py-4 flex justify-between items-center">
                         <h2 className="text-2xl font-semibold text-gray-800">Dashboard Overview</h2>
@@ -250,7 +250,6 @@ export default function AdminDashboard() {
                     </div>
                 </header>
 
-                {/* Toast Notification */}
                 {addBlogMessage && (
                     <div className={`fixed top-20 right-6 z-50 px-6 py-3 rounded-lg shadow-lg flex items-center gap-3 ${addBlogStatus === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'}`}>
                         {addBlogStatus === 'success' ? <CheckCircle size={20} /> : <XCircle size={20} />}
@@ -259,7 +258,6 @@ export default function AdminDashboard() {
                 )}
 
                 <div className="p-6">
-                    {/* Stats Cards - Simplified */}
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
                         <div className="bg-white rounded-xl shadow-sm p-6 border">
                             <div className="flex items-center justify-between">
@@ -285,7 +283,6 @@ export default function AdminDashboard() {
                         </div>
                     </div>
 
-                    {/* Add Blog Section */}
                     <div className="bg-white rounded-xl shadow-sm border mb-8">
                         <div className="p-6 border-b">
                             <div className="flex items-center justify-between">
@@ -300,7 +297,6 @@ export default function AdminDashboard() {
                             <div className="p-6 bg-gray-50 border-t">
                                 <div className="space-y-6">
                                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                                        {/* Left Column */}
                                         <div className="space-y-4">
                                             <div>
                                                 <label className="block text-sm font-medium text-gray-700 mb-2"><FileText size={16} className="inline mr-1" /> Blog Title</label>
@@ -318,7 +314,6 @@ export default function AdminDashboard() {
                                                 <textarea className="w-full px-4 py-3 border rounded-lg" placeholder="Enter blog content..." rows="8" value={newBlog.content} onChange={(e) => setNewBlog({ ...newBlog, content: e.target.value })} required />
                                             </div>
                                         </div>
-                                        {/* Right Column */}
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-2"><ImageIcon size={16} className="inline mr-1" /> Featured Image</label>
                                             {!imagePreview ? (
@@ -348,7 +343,6 @@ export default function AdminDashboard() {
                         )}
                     </div>
 
-                    {/* Blog List Table */}
                     <div className="bg-white rounded-xl shadow-sm border">
                         <div className="p-6 border-b"><h3 className="text-lg font-semibold">All Blogs</h3></div>
                         <div className="overflow-x-auto">
@@ -383,8 +377,8 @@ export default function AdminDashboard() {
                                                 <td className="px-6 py-4 text-sm text-gray-900">{formatDate(blog.created_at)}</td>
                                                 <td className="px-6 py-4">
                                                     <div className="flex items-center justify-center space-x-2">
-                                                        <button className="p-2 text-gray-400 hover:text-blue-600"><Eye size={16} /></button>
-                                                        <button className="p-2 text-gray-400 hover:text-blue-600"><Edit size={16} /></button>
+                                                        <button onClick={() => handleViewBlog(blog.id)} className="p-2 text-gray-400 hover:text-blue-600"><Eye size={16} /></button>
+                                                        <button onClick={() => handleEditBlog(blog)} className="p-2 text-gray-400 hover:text-blue-600"><Edit size={16} /></button>
                                                         <button onClick={() => handleDelete(blog.id)} className="p-2 text-gray-400 hover:text-red-600"><Trash2 size={16} /></button>
                                                     </div>
                                                 </td>
