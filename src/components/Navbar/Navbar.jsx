@@ -32,7 +32,8 @@ const Navbar = () => {
 
   return (
     <header className="bg-[#A6ACB1]/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 border-b border-[#BDC3C7] py-2">
-  <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+<div className="mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: '1400px' }}>
+
 <div class="flex items-center justify-between h-16 ">
           {/* Logo */}
           <div className="flex-shrink-0">
@@ -61,7 +62,7 @@ const Navbar = () => {
                 to={link.path}
                 end
                 className={({ isActive }) =>
-                  `text-sm font-medium ${
+                  `text-[17px] font-medium ${
                     isActive ? "text-[#2C3E50]" : "text-gray-600"
                   } hover:text-[#2C3E50] transition-colors`
                 }
