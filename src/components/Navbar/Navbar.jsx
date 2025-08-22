@@ -31,9 +31,9 @@ const Navbar = () => {
   }, []);
 
   return (
-    <header className="bg-[#A6ACB1]/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 border-b border-[#BDC3C7]">
+    <header className="bg-[#A6ACB1]/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 border-b border-[#BDC3C7] pt-1.5 pb-1.5">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+<div class="flex items-center justify-between h-16 ">
           {/* Logo */}
           <div className="flex-shrink-0">
             <NavLink
@@ -47,14 +47,14 @@ const Navbar = () => {
                 <img 
                   src="./Logo.png"
                   alt="Inklyne Logo" 
-                  className="h-30 w-30" 
+                  className="h-43 w-55" 
                 />
               </div>
             </NavLink>
           </div>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex md:items-center md:space-x-8">
+          <nav className="hidden md:flex md:items-center md:space-x-10">
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
