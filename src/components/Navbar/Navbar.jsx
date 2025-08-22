@@ -31,8 +31,8 @@ const Navbar = () => {
   }, []);
 
   return (
-    <header className="bg-[#A6ACB1]/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 border-b border-[#BDC3C7] pt-1.5 pb-1.5">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="bg-[#A6ACB1]/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 border-b border-[#BDC3C7] py-2">
+  <div className="container mx-auto px-4 sm:px-6 lg:px-8">
 <div class="flex items-center justify-between h-16 ">
           {/* Logo */}
           <div className="flex-shrink-0">
@@ -43,13 +43,13 @@ const Navbar = () => {
                 `flex items-center space-x-2 ${isActive ? "text-[#2C3E50]" : "text-gray-800"}`
               }
             >
-              <div className="flex items-center">
-                <img 
-                  src="./Logo.png"
-                  alt="Inklyne Logo" 
-                  className="h-43 w-55" 
-                />
-              </div>
+             <div className="flex items-center relative left-[-15px]">
+        <img 
+          src="./Logo.png"
+          alt="Inklyne Logo" 
+          className="h-[20vh] w-[24vh]" 
+        />
+      </div>
             </NavLink>
           </div>
 
