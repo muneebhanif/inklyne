@@ -50,7 +50,7 @@ const Navbar = () => {
       @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
     `}
   </style>
-  <h1 className="text-black font-bold tracking-wide h-[20vh] w-[35vh] flex items-center justify-center" 
+<h1 className="text-black font-bold tracking-wide h-[15vh] w-[26vh] md:w-[35vh] lg:w-[35vh] flex items-center justify-center" 
       style={{ 
         fontFamily: 'Dancing Script, cursive',
         fontSize: 'clamp(1.5rem, 8vw, 3.5rem)',
