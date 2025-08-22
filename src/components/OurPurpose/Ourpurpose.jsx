@@ -34,26 +34,32 @@ const OurPurpose = () => {
           </h2>
           
           <div className="max-w-3xl mx-auto space-y-6 text-lg text-[#B7BCC0]">
-            <p className="flex items-start">
-              <span className="bg-[#3498DB]/20 rounded-lg p-2 mr-4 mt-1 flex-shrink-0">
+            <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left">
+              <span className="bg-[#3498DB]/20 rounded-lg p-2 mb-3 sm:mb-0 sm:mr-4 sm:mt-1 flex-shrink-0">
                 <Users className="w-5 h-5 text-[#3498DB]" />
               </span>
-              At Inklyne, we believe your expertise should be heard, not hidden by writer's block or content anxiety. Your ideas deserve to shape conversations and build influence.
-            </p>
+              <p>
+                At Inklyne, we believe your expertise should be heard, not hidden by writer's block or content anxiety. Your ideas deserve to shape conversations and build influence.
+              </p>
+            </div>
             
-            <p className="flex items-start">
-              <span className="bg-[#3498DB]/20 rounded-lg p-2 mr-4 mt-1 flex-shrink-0">
+            <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left">
+              <span className="bg-[#3498DB]/20 rounded-lg p-2 mb-3 sm:mb-0 sm:mr-4 sm:mt-1 flex-shrink-0">
                 <Sparkles className="w-5 h-5 text-[#3498DB]" />
               </span>
-              We've engineered an AI platform that transforms your experience into compelling thought leadership consistently, authentically, and without the hours of writing.
-            </p>
+              <p>
+                We've engineered an AI platform that transforms your experience into compelling thought leadership consistently, authentically, and without the hours of writing.
+              </p>
+            </div>
             
-            <p className="flex items-start">
-              <span className="bg-[#3498DB]/20 rounded-lg p-2 mr-4 mt-1 flex-shrink-0">
+            <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left">
+              <span className="bg-[#3498DB]/20 rounded-lg p-2 mb-3 sm:mb-0 sm:mr-4 sm:mt-1 flex-shrink-0">
                 <MessageSquare className="w-5 h-5 text-[#3498DB]" />
               </span>
-              Whether you're building a personal brand, growing your business, or advancing your career, Inklyne helps you show up with confidence and impact.
-            </p>
+              <p>
+                Whether you're building a personal brand, growing your business, or advancing your career, Inklyne helps you show up with confidence and impact.
+              </p>
+            </div>
           </div>
           
           
