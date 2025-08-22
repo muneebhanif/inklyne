@@ -11,7 +11,6 @@ import FreeTrialSection from './components/Free/FreeTrial';
 import Footer from './components/Footer/Footer';
 import HowItWorks from './Pages/How-it-works';
 import PricingPage from './Pages/Pricing';
-import AboutPage from './Pages/About';
 import ContactPage from './Pages/Contact';
 import Login from './Pages/Login';
 import AdminDashboard from './Pages/admin-dashboard';
@@ -21,7 +20,9 @@ import NotFound from './Pages/NotFound';
 import ValuePropPage from './components/Value/ValuePropPage';
 import EditBlog from './Pages/editBlog';
 import PremiumContentPackage from './components/Grid/Premium';
-
+import OurPurpose from './components/OurPurpose/Ourpurpose';
+import OurMission from './components/OurMission/Our-mission';
+import ProblemSolve from './components/Problems/Problem-solve';
 // Component to conditionally render layout
 const LayoutWrapper = ({ children }) => {
   const location = useLocation();
@@ -36,14 +37,14 @@ const LayoutWrapper = ({ children }) => {
   }
   
   return (
-    <div className="min-h-screen">
-      <Navbar />
-      <div className="pt-16">
-        {children}
-      </div>
-      <Footer />
-    </div>
-  );
+  <div className="min-h-screen flex flex-col">
+    <Navbar />
+    <main className="flex-grow pt-16"> {/* Add padding-top equal to navbar height */}
+      {children}
+    </main>
+    <Footer />
+  </div>
+);
 };
 
 function App() {
@@ -54,18 +55,21 @@ function App() {
           <Route path="/" element={
             <>
               <HeroSectionOne />
+              <OurPurpose />
+
               <CardHoverEffectDemo />
+              <ProblemSolve />
               <PremiumContentPackage />
               <ProfessionalsSection />
               <InfiniteTestimonials />
               <ValuePropPage />
+              <OurMission />
               <FreeTrialSection />
             </>
           } />
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/blogs" element={<ThoughtLeadershipPage />} />
-          <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/admin" element={<Login />} />
           <Route path="/admin-dashboard" element={<AdminDashboard />} />

@@ -49,6 +49,7 @@ export function ProfessionalsSection() {
   ];
 
   return (
+    
     <section className="w-full py-12 md:py-20 bg-[#DAE1E3]">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">

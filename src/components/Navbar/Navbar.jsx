@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
+import "./Navbar.css"; // Assuming you have a CSS file for Navbar styles
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -8,11 +9,10 @@ const Navbar = () => {
   const userMenuRef = useRef(null);
 
   const navLinks = [
-    { name: "Home", path: "/" },
+    { name: "Show Up Smarter", path: "/" },
     { name: "How it Works", path: "/how-it-works" },
     { name: "Pricing", path: "/pricing" },
     { name: "Blogs", path: "/blogs" },
-    { name: "About", path: "/about" },
     { name: "Contact", path: "/contact" }
   ];
 
@@ -44,13 +44,21 @@ const Navbar = () => {
                 `flex items-center space-x-2 ${isActive ? "text-[#2C3E50]" : "text-gray-800"}`
               }
             >
-             <div className="flex items-center relative left-[-15px]">
-        <img 
-          src="./Logo.png"
-          alt="Inklyne Logo" 
-          className="h-[20vh] w-[24vh]" 
-        />
-      </div>
+<div className="flex items-center">
+  <style>
+    {`
+      @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+    `}
+  </style>
+  <h1 className="text-black font-bold tracking-wide h-[20vh] w-[35vh] flex items-center justify-center" 
+      style={{ 
+        fontFamily: 'Dancing Script, cursive',
+        fontSize: 'clamp(1.5rem, 8vw, 3.5rem)',
+        textShadow: '1px 1px 2px rgba(0,0,0,0.1)'
+      }}>
+    Inklyne.ai
+  </h1>
+</div>
             </NavLink>
           </div>
 

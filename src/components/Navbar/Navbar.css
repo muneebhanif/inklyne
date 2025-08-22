@@ -1,44 +1,4 @@
-.navbar {
-  background-color: #ffffff;
-  padding: 1rem 2rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.navbar-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.navbar-logo {
-  display: flex;
-  align-items: center;
-  font-size: 1.5rem;
-  font-weight: bold;
-}
-
-.logo-symbol {
-  color: #3a86ff;
-  margin-right: 0.5rem;
-}
-
-.logo-text {
-  color: #333333;
-}
-
-.cta-button {
-  background-color: #3a86ff;
-  color: white;
-  border: none;
-  padding: 0.5rem 1.5rem;
-  border-radius: 5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-
-.cta-button:hover {
-  background-color: #2667cc;
+@font-face {
+  font-family: 'Crustaceans Signature DEMO';
+  src: url('./fonts/crustaceans-signature-demo.woff2') format('woff2');
 }
