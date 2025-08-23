@@ -2,6 +2,7 @@ import "./Hero.css";
 import React from "react";
 import { motion } from "framer-motion";
 import bgg from "../../img/bgg.png";
+import mobileBgg from "../../img/mb.jpg"; // Import your mobile background image
 
 export function HeroSectionOne() {
   return (
@@ -14,6 +15,23 @@ export function HeroSectionOne() {
         backgroundRepeat: "no-repeat",
       }}
     >
+      {/* Mobile background image (hidden on desktop) */}
+      <div 
+        className="md:hidden absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url(${mobileBgg.src || mobileBgg})`,
+          
+        }}
+      ></div>
+      
+      {/* Desktop background image (hidden on mobile) */}
+      <div 
+        className="hidden md:block absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url(${bgg.src || bgg})`,
+        }}
+      ></div>
+
       {/* Dark blue-gray overlay with opacity */}
       <div className="absolute inset-0 bg-[#2C3E50]/40"></div>
 

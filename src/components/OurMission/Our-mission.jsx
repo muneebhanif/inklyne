@@ -4,7 +4,7 @@ import { Target } from 'lucide-react';
 function OurMission() {
   return (
     <>
-      <section className="mb-16 mt-5 text-center bg-[#F4F7FA] backdrop-blur-md border border-white/30 rounded-2xl py-12 px-6 sm:px-8 shadow-xl transition-all duration-300 hover:shadow-2xl">
+      <section className="mb-0 mt-0 text-center bg-[#F4F7FA]  border border-white/30 rounded-2xl py-12 px-6 sm:px-8  ">
         <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6 flex items-center justify-center gap-3">
           <Target className="w-8 h-8 text-blue-700 transition-transform duration-300 hover:rotate-12" />
           Our Mission

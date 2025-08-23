@@ -40,6 +40,8 @@ export default function AdminDashboard() {
     const [addBlogStatus, setAddBlogStatus] = useState("idle");
     const [addBlogMessage, setAddBlogMessage] = useState("");
     const [showAddForm, setShowAddForm] = useState(false);
+    const [authChecked, setAuthChecked] = useState(false);
+const [isAuthenticated, setIsAuthenticated] = useState(false);
 
     const addInFlight = useRef(false);
 
@@ -52,16 +54,71 @@ export default function AdminDashboard() {
         ],
         []
     );
+       const fetchBlogs = async () => {
+        setLoadingBlogs(true);
+        setBlogsError(null);
+        try {
+            const res = await fetch(`${API_BASE}/getBlogs.php`);
+            if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
+
+            const result = await parseResponse(res);
+            if (result.success) {
+                const data = Array.isArray(result.data) ? result.data : [];
+                setBlogs(data);
+                setStats({ total: data.length });
+            } else {
+                setBlogsError(result.message || "Failed to fetch blogs.");
+            }
+        } catch (e) {
+            setBlogsError(e.message);
+        } finally {
+            setLoadingBlogs(false);
+        }
+    };
 
     // ---------- Effects ----------
-    useEffect(() => {
-        const isLoggedIn = localStorage.getItem("isLoggedIn");
-        if (!isLoggedIn) {
-            navigate("/login");
-            return;
+  useEffect(() => {
+    const verifySession = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/checkAuth.php`, {
+          method: "GET",
+          credentials: "include", // important: sends PHPSESSID cookie
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          setIsAuthenticated(true);
+          fetchBlogs(); // ✅ load blogs only when authenticated
+        } else {
+          setIsAuthenticated(false);
+          navigate("/admin");
         }
-        fetchBlogs();
-    }, []);
+      } catch (err) {
+        console.error("Auth check failed:", err);
+        setIsAuthenticated(false);
+        navigate("/admin"); // fallback
+      } finally {
+        setAuthChecked(true); // ✅ always set this so loader stops
+      }
+    };
+
+    verifySession();
+  }, [navigate]);
+
+  // ---------- Render ----------
+
+  if (!authChecked) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <Loader2 className="animate-spin h-8 w-8 text-blue-600" />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return null; // or <Navigate to="/admin" replace />
+  }
+
 
     // ---------- Utilities ----------
     const getImageUrl = (imageData) => {
@@ -94,27 +151,7 @@ export default function AdminDashboard() {
     };
 
     // ---------- Data Fetching ----------
-    const fetchBlogs = async () => {
-        setLoadingBlogs(true);
-        setBlogsError(null);
-        try {
-            const res = await fetch(`${API_BASE}/getBlogs.php`);
-            if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
-
-            const result = await parseResponse(res);
-            if (result.success) {
-                const data = Array.isArray(result.data) ? result.data : [];
-                setBlogs(data);
-                setStats({ total: data.length });
-            } else {
-                setBlogsError(result.message || "Failed to fetch blogs.");
-            }
-        } catch (e) {
-            setBlogsError(e.message);
-        } finally {
-            setLoadingBlogs(false);
-        }
-    };
+ 
 
     const handleImageUpload = (e) => {
         const file = e.target.files?.[0];
@@ -241,7 +278,7 @@ export default function AdminDashboard() {
                         <button
                             onClick={() => {
                                 localStorage.removeItem("isLoggedIn");
-                                navigate("/login");
+                                navigate("/admin");
                             }}
                             className="flex items-center gap-2 px-4 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                         >
@@ -393,4 +430,5 @@ export default function AdminDashboard() {
             </div>
         </div>
     );
+
 }
