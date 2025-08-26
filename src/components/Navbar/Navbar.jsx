@@ -32,7 +32,7 @@ const Navbar = () => {
 
   return (
     <header className="bg-[#A6ACB1]/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 border-b border-[#BDC3C7] py-2">
-      <div className="mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: "1400px" }}>
+      <div className="mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: "1600px" }}>
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
