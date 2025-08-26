@@ -45,14 +45,14 @@ const Navbar = () => {
                 }`
               }
             >
-              <div className="flex items-center">
+              <div className="flex items-center pt-1">
                 {/* Logo Image */}
                 <img
                   src="/Logo.png"
                   alt="Inklyne.ai Logo"
-                  className="h-[25vh] w-auto object-contain mt-1 pt-1"
+                  className="h-35 w-auto pt-1.5"
                   style={{
-                    maxWidth: "26vh",
+                    maxWidth: "35vh",
                     filter: "drop-shadow(1px 1px 2px rgba(0,0,0,0.1))"
                   }}
                 />
