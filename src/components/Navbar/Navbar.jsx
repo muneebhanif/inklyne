@@ -48,7 +48,7 @@ const Navbar = () => {
               <div className="flex items-center">
                 {/* Logo Image */}
                 <img
-                  src="/logo.png"
+                  src="/Logo.png"
                   alt="Inklyne.ai Logo"
                   className="h-[25vh] w-auto object-contain mt-1 pt-1"
                   style={{
