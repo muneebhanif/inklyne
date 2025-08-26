@@ -10,6 +10,7 @@ import { BookOpen, RefreshCcw } from 'lucide-react';
 
 const ThoughtLeadershipPage = () => {
   const [blogs, setBlogs] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [featuredPost, setFeaturedPost] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -47,7 +48,6 @@ const ThoughtLeadershipPage = () => {
       const validBlogs = data.filter(validateBlogPost);
       
       setBlogs(validBlogs);
-      setFeaturedPost(validBlogs[0] || null);
       setLoading(false);
       setRetryCount(0);
       
@@ -59,8 +59,43 @@ const ThoughtLeadershipPage = () => {
     }
   };
 
+  const fetchCategories = async () => {
+    try {
+      const response = await fetch('http://localhost/blog-api/getCategories.php', {
+        method: 'GET',
+      });
+      
+      if (!response.ok) throw new Error(`Server error: ${response.status}`);
+      
+      const contentType = response.headers.get('content-type');
+      if (!contentType?.includes('application/json')) {
+        throw new Error('Server returned non-JSON response');
+      }
+      
+      const result = await response.json();
+      
+      if (!result.success) throw new Error(result.message || 'API error');
+      
+      setCategories(result.data || []);
+      
+    } catch (e) {
+      console.error('Error fetching categories:', e);
+      // If categories API fails, we'll extract categories from blogs
+      const blogCategories = ['All'];
+      blogs.forEach(blog => {
+        if (blog.category_name) blogCategories.push(blog.category_name);
+        else if (blog.category) blogCategories.push(blog.category);
+      });
+      setCategories([...new Set(blogCategories)].map(name => ({ id: name, name })));
+    }
+  };
+
   useEffect(() => {
-    fetchBlogs();
+    const fetchData = async () => {
+      await fetchBlogs();
+      await fetchCategories();
+    };
+    fetchData();
   }, []);
 
   const handleRetry = () => {
@@ -68,23 +103,42 @@ const ThoughtLeadershipPage = () => {
       setRetryCount(prev => prev + 1);
       setLoading(true);
       fetchBlogs();
+      fetchCategories();
     }
   };
 
-  const getCategories = () => {
-    const categories = new Set(['All']);
+  const getAvailableCategories = () => {
+    // If we have categories from API, use them
+    if (categories.length > 0) {
+      return ['All', ...categories.map(cat => cat.name)];
+    }
+    
+    // Otherwise extract from blogs
+    const blogCategories = new Set(['All']);
     blogs.forEach(blog => {
-      if (blog.category) categories.add(blog.category);
+      if (blog.category_name) blogCategories.add(blog.category_name);
+      else if (blog.category) blogCategories.add(blog.category);
     });
-    return Array.from(categories);
+    return Array.from(blogCategories);
   };
 
   const filteredBlogs = activeFilter === 'All' 
     ? blogs 
-    : blogs.filter(blog => blog.category === activeFilter);
+    : blogs.filter(blog => {
+        // Check both possible field names for category
+        const blogCategory = blog.category_name || blog.category;
+        return blogCategory === activeFilter;
+      });
 
-  const firstRowPosts = filteredBlogs.slice(1, 4);
-  const secondRowPosts = filteredBlogs.slice(4, 6);
+  // Get the featured post from the filtered blogs (first post)
+  const currentFeaturedPost = filteredBlogs.length > 0 ? filteredBlogs[0] : null;
+  
+  // Get remaining posts for display
+  const remainingPosts = filteredBlogs.length > 1 ? filteredBlogs.slice(1) : [];
+  
+  // Split remaining posts into rows
+  const firstRowPosts = remainingPosts.slice(0, 3);
+  const secondRowPosts = remainingPosts.slice(3, 5);
 
   if (loading) return <LoadingState />;
   if (error) return <ErrorState error={error} retryCount={retryCount} MAX_RETRIES={MAX_RETRIES} onRetry={handleRetry} />;
@@ -146,8 +200,8 @@ const ThoughtLeadershipPage = () => {
         </div>
       </header>
 
-      <div className="flex justify-center flex-wrap gap-3 mb-16">
-        {getCategories().map(filter => (
+      <div className="flex justify-center flex-wrap gap-3 mb-16 px-4">
+        {getAvailableCategories().map(filter => (
           <FilterButton 
             key={filter} 
             text={filter} 
@@ -157,29 +211,45 @@ const ThoughtLeadershipPage = () => {
         ))}
       </div>
 
-      {featuredPost && <FeaturedPost post={featuredPost} />}
+      {currentFeaturedPost && <FeaturedPost post={currentFeaturedPost} />}
       
       {firstRowPosts.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12 max-w-6xl mx-auto px-4">
           {firstRowPosts.map(post => <BlogCard key={post.id} post={post} />)}
         </div>
       )}
       
-      {filteredBlogs.length > 4 && (
-        <div className="text-center py-8 my-8 border-t border-b border-gray-200 max-w-6xl mx-auto">
+      {remainingPosts.length > 3 && (
+        <div className="text-center py-8 my-8 border-t border-b border-gray-200 max-w-6xl mx-auto px-4">
           <a 
-            href={`/blog/${encodeURIComponent(filteredBlogs[4].id)}`} 
+            href={`/blog/${encodeURIComponent(remainingPosts[3].id)}`} 
             className="text-lg font-semibold text-gray-800 hover:text-blue-600 transition-colors"
             rel="noopener noreferrer"
           >
-            {filteredBlogs[4].title}
+            {remainingPosts[3].title}
           </a>
         </div>
       )}
 
       {secondRowPosts.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-6xl mx-auto px-4">
           {secondRowPosts.map(post => <BlogCard key={post.id} post={post} />)}
+        </div>
+      )}
+
+      {filteredBlogs.length === 0 && (
+        <div className="max-w-4xl mx-auto text-center py-16 px-4">
+          <BookOpen className="mx-auto h-16 w-16 text-gray-400 mb-4" />
+          <h2 className="text-2xl font-semibold text-gray-800 mb-2">No Blogs in this Category</h2>
+          <p className="text-gray-600 text-lg mb-6">
+            There are no blog posts available in the "{activeFilter}" category. Try selecting a different category.
+          </p>
+          <button
+            onClick={() => setActiveFilter('All')}
+            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            View All Categories
+          </button>
         </div>
       )}
 

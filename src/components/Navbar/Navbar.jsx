@@ -24,70 +24,70 @@ const Navbar = () => {
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
 
   return (
     <header className="bg-[#A6ACB1]/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 border-b border-[#BDC3C7] py-2">
-<div className="mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: '1400px' }}>
-
-<div class="flex items-center justify-between h-16 ">
+      <div className="mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: "1400px" }}>
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
             <NavLink
               to="/"
               end
               className={({ isActive }) =>
-                `flex items-center space-x-2 ${isActive ? "text-[#2C3E50]" : "text-gray-800"}`
+                `flex items-center space-x-2 ${
+                  isActive ? "text-[#2C3E50]" : "text-gray-800"
+                }`
               }
             >
-<div className="flex items-center">
-  <style>
-    {`
-      @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
-    `}
-  </style>
-<h1 className="text-black font-bold tracking-wide h-[15vh] w-[26vh] md:w-[35vh] lg:w-[35vh] flex items-center justify-center" 
-      style={{ 
-        fontFamily: 'Dancing Script, cursive',
-        fontSize: 'clamp(1.5rem, 8vw, 3.5rem)',
-        textShadow: '1px 1px 2px rgba(0,0,0,0.1)'
-      }}>
-    Inklyne.ai
-  </h1>
-</div>
+              <div className="flex items-center">
+                {/* Logo Image */}
+                <img
+                  src="/logo.png"
+                  alt="Inklyne.ai Logo"
+                  className="h-[25vh] w-auto object-contain mt-1 pt-1"
+                  style={{
+                    maxWidth: "26vh",
+                    filter: "drop-shadow(1px 1px 2px rgba(0,0,0,0.1))"
+                  }}
+                />
+              </div>
             </NavLink>
           </div>
 
-          {/* Desktop nav */}
-          <nav className="hidden md:flex md:items-center md:space-x-10">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.path}
-                to={link.path}
-                end
-                className={({ isActive }) =>
-                  `text-[17px] font-medium ${
-                    isActive ? "text-[#2C3E50]" : "text-gray-600"
-                  } hover:text-[#2C3E50] transition-colors`
-                }
-              >
-                {link.name}
-              </NavLink>
-            ))}
-          </nav>
+          {/* Desktop nav - Moved to the right */}
+          <div className="flex items-center">
+            <nav className="hidden md:flex items-center space-x-5 mr-6">
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.path}
+                  to={link.path}
+                  end
+                  className={({ isActive }) =>
+                    `text-[17px] font-medium ${
+                      isActive ? "text-[#2C3E50]" : "text-gray-600"
+                    } hover:text-[#2C3E50] transition-colors`
+                  }
+                >
+                  {link.name}
+                </NavLink>
+              ))}
+            </nav>
 
-          {/* Auth buttons (desktop) */}
-          <div className="hidden md:flex items-center space-x-4">
-            <NavLink
-              to="/register"
-              className="bg-[#2C3E50] text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-[#34495E] transition-colors"
-            >
-              Get Started
-            </NavLink>
+            {/* Auth buttons (desktop) */}
+            <div className="hidden md:flex items-center space-x-4">
+              <NavLink
+                to="/register"
+                className="bg-[#2C3E50] text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-[#34495E] transition-colors"
+              >
+                Get Started
+              </NavLink>
+            </div>
           </div>
 
           {/* Mobile hamburger */}
@@ -104,9 +104,19 @@ const Navbar = () => {
                 stroke="currentColor"
               >
                 {menuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
                 )}
               </svg>
             </button>
